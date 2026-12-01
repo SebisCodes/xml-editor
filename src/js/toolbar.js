@@ -5,8 +5,8 @@
  */
 
 import { services, findElement, findElements } from './state.js?v=2';
-import { undo, redo } from './history.js?v=5';
-import { createFromMenu } from './documents.js?v=5';
+import { undo, redo } from './history.js?v=6';
+import { createFromMenu } from './documents.js?v=6';
 import { openDialog } from './dialogs.js?v=5';
 
 const newButton = findElement('#btn-new');

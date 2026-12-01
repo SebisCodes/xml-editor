@@ -8,9 +8,9 @@
  */
 
 import { state } from './state.js?v=2';
-import { XML_NAME, escapeText, escapeAttribute, expandEntities } from './xml.js?v=7';
-import { getShownChildren, getAttributesEnd } from './nodes.js?v=4';
-import { getTagBoundedEnds, TEMPLATE_SYNTAX } from './xml-template.js?v=1';
+import { XML_NAME, escapeText, escapeAttribute, expandEntities } from './xml.js?v=8';
+import { getShownChildren, getAttributesEnd } from './nodes.js?v=5';
+import { getTagBoundedEnds, TEMPLATE_SYNTAX } from './xml-template.js?v=2';
 import { escapeTextOutsideTemplateTags } from './template-tags.js?v=2';
 import { escapeXmlComment, escapeXmlCdata } from './template-xml.js?v=1';
 

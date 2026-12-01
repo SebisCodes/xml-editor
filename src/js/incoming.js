@@ -8,10 +8,10 @@
 
 import { state, elements } from './state.js?v=2';
 import { VIEWER } from './sync.js?v=25';
-import { parseCodeNodes, TEMPLATE_SYNTAX } from './xml-template.js?v=1';
+import { parseCodeNodes, TEMPLATE_SYNTAX } from './xml-template.js?v=2';
 import { store } from './files.js?v=8';
-import { applyEdits } from './history.js?v=5';
-import { openDocument, createDocument, getBlankDocument } from './documents.js?v=5';
+import { applyEdits } from './history.js?v=6';
+import { openDocument, createDocument, getBlankDocument } from './documents.js?v=6';
 import { showToast } from './toast.js?v=2';
 
 const AI_DOCUMENT_NAME = 'AI document';

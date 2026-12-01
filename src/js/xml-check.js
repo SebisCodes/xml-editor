@@ -1,19 +1,22 @@
 /**
- * The well-formedness check of the scanned nodes (xml.js): the browser's DOMParser reads a
- * copy of the code without the DTD, and the scanned nodes show what the parser cannot
- * report on that copy.
+ * The well-formedness check of the code: the shared syntax check (xml-syntax.js) lists every
+ * problem of the markup with its exact range, and the browser's DOMParser reads a copy of the
+ * code without the DTD into the document the tree shows.
  *
  * checkDocument() runs these steps:
- *   1. an empty document and elements nested too deep are errors at once;
- *   2. the browser parses a copy with every DOCTYPE blanked, so no external DTD, external
+ *   1. elements nested too deep are an error at once;
+ *   2. the syntax check lists the problems of the markup: tags, attributes, references, comments,
+ *      the shape of the document, a second or misplaced DOCTYPE, undeclared namespace prefixes;
+ *   3. the browser parses a copy with every DOCTYPE blanked, so no external DTD, external
  *      entity or entity expansion is ever read (no XXE, no "billion laughs"); references to
- *      entities declared in a DTD are written as text and stay as they are;
- *   3. a second or misplaced DOCTYPE, undeclared namespace prefixes and ids used twice are
- *      found in the scanned nodes, and a DTD gets a note. In a template (xml-template.js) an id
- *      or a namespace prefix that holds a placeholder counts as filled later.
+ *      entities declared in a DTD are written as text and stay as they are. A problem only the
+ *      browser finds is listed with the browser's text;
+ *   4. ids used twice are found in the scanned nodes, and a DTD gets a note. In a template
+ *      (xml-template.js) an id or a namespace prefix that holds a placeholder counts as filled later.
  */
 
 import { hasTemplatePlaceholder } from './template-tags.js?v=2';
+import { checkXmlSyntax } from './xml-syntax.js?v=1';
 
 /** Elements nested deeper than this would overflow the browser's stack in the walks over the tree. */
 export const MAX_DEPTH = 1000;
@@ -24,11 +27,15 @@ const CHROME_ERROR = /line (\d+) at column (\d+): (.*?)\s*(?:Below is a renderin
 const FIREFOX_ERROR = /XML Parsing Error: (.*?) Location: .*? Line Number (\d+), Column (\d+)/;
 const ERROR_TEXT_LIMIT = 200;
 const ESCAPED_AMPERSAND_GROWTH = 4;     // "&name;" written as "&amp;name;" is 4 characters longer
+const DOCTYPE_OPENER_LENGTH = '<!DOCTYPE'.length;
+/** The characters a template marker is written in (template-markers.js). */
+const TEMPLATE_MARKER_CHARACTER = /[\uE000-\uF8FF]/;
 
 /**
  * A problem found in the code.
  * @typedef {Object} XmlProblem
  * @property {number} pos - the offset in the code where it is.
+ * @property {number} [end] - the offset after its range; without it the token at pos is its range.
  * @property {string} kind - "error" or "warn".
  * @property {string} msg - what is wrong, in English.
  */
@@ -42,25 +49,33 @@ const ESCAPED_AMPERSAND_GROWTH = 4;     // "&name;" written as "&amp;name;" is 4
 
 
 /**
- * Parses the code with the browser's parser and lists the problems: the first
- * well-formedness error, a misplaced or second DOCTYPE, undeclared namespace prefixes,
- * ids used twice and a note about a DTD.
+ * Checks the code and parses it with the browser's parser (the steps in the header): the
+ * problems of the markup, a problem only the browser finds, ids used twice and a note about a DTD.
  * @param {XmlModel} model - the nodes of the code.
  * @param {boolean} [isTemplate=false] - true when the code is a template: an id or a namespace prefix
  *     that holds a placeholder counts as filled later and stays out of the checks.
  * @returns {XmlCheckResult} the parsed document (null when not well-formed) and the problems.
  */
 export function checkDocument(model, isTemplate = false) {
-    if (!model.src.trim()) return { doc: null, problems: [{ pos: 0, kind: 'error', msg: 'The document is empty - an XML document needs one root element' }] };
     if (model.tooDeep >= 0) {
         return { doc: null, problems: [{ pos: model.tooDeep, kind: 'error', msg: `The elements are nested more than ${MAX_DEPTH} levels deep - the editor reads at most ${MAX_DEPTH}` }] };
     }
+    const syntaxProblems = checkXmlSyntax(model.src, { isFilledLater: isTemplate ? hasTemplateTag : null }).problems;
+    if (!model.src.trim()) return { doc: null, problems: syntaxProblems };
     const copy = getSafeCopy(model);
     const parsed = parseSafeCopy(model, copy);
-    const doctypeProblems = getDoctypeProblems(model);
-    const problems = [...parsed.problems, ...doctypeProblems, ...getNamespaceProblems(model, isTemplate), ...getDuplicateIdProblems(model, isTemplate), ...getDtdNotes(copy)];
+    const problems = [...syntaxProblems, ...(syntaxProblems.length ? [] : parsed.problems), ...getDuplicateIdProblems(model, isTemplate), ...getDtdNotes(copy)];
     problems.sort((first, second) => first.pos - second.pos);
-    return { doc: doctypeProblems.length ? null : parsed.doc, problems };
+    return { doc: syntaxProblems.length ? null : parsed.doc, problems };
+}
+
+/**
+ * Tells whether a name or namespace prefix of a template holds a placeholder, as written or as a marker.
+ * @param {string} text - the name or prefix as the check reads it.
+ * @returns {boolean} true when it holds a placeholder.
+ */
+function hasTemplateTag(text) {
+    return TEMPLATE_MARKER_CHARACTER.test(text) || hasTemplatePlaceholder(text);
 }
 
 /**
@@ -143,9 +158,9 @@ function parseSafeCopy(model, copy) {
         let pos = getOffset(copy.text, error.line, error.col);
         pos -= copy.shifts.filter(shift => shift + ESCAPED_AMPERSAND_GROWTH < pos).length * ESCAPED_AMPERSAND_GROWTH;
         if (/namespace prefix/i.test(error.msg)) return { doc: null, problems: [] };
-        return { doc: null, problems: [{ pos: Math.max(0, Math.min(pos, model.src.length)), kind: 'error', msg: 'Not well-formed: ' + error.msg.replace(/\.$/, '') }] };
+        return { doc: null, problems: [{ pos: Math.max(0, Math.min(pos, model.src.length)), kind: 'error', msg: 'The browser cannot read the XML here: ' + error.msg.replace(/\.$/, '') }] };
     } catch (error) {
-        return { doc: null, problems: [{ pos: 0, kind: 'error', msg: 'Not well-formed: ' + error.message }] };
+        return { doc: null, problems: [{ pos: 0, kind: 'error', msg: 'The browser cannot read the XML here: ' + error.message }] };
     }
 }
 
@@ -184,47 +199,6 @@ function getOffset(text, line, column) {
 }
 
 /**
- * Returns an error for a second DOCTYPE and for one after the root element. The browser
- * gets every DOCTYPE blanked (getSafeCopy), so it cannot report these itself; with one of
- * them the document is not well-formed.
- * @param {XmlModel} model - the nodes of the code.
- * @returns {XmlProblem[]} the errors.
- */
-function getDoctypeProblems(model) {
-    const root = model.els[0];
-    const problems = [];
-    model.all.filter(node => node.type === 'doctype').forEach((doctype, position) => {
-        const message = position > 0 ? 'Not well-formed: a document has only one DOCTYPE'
-            : doctype.parent !== model.doc || (root && doctype.start > root.start) ? 'Not well-formed: the DOCTYPE must come before the root element' : null;
-        if (message) problems.push({ pos: doctype.start, kind: 'error', msg: message });
-    });
-    return problems;
-}
-
-/**
- * Returns an error for every element and attribute whose namespace prefix is not declared.
- * @param {XmlModel} model - the nodes of the code.
- * @param {boolean} isTemplate - true for a template: a prefix that holds a placeholder counts as declared.
- * @returns {XmlProblem[]} the errors.
- */
-function getNamespaceProblems(model, isTemplate) {
-    const problems = [];
-    /**
-     * Tells whether a node's prefix is missing a declaration.
-     * @param {Object} node - a scanned element or attribute, with its uri and prefix.
-     * @returns {boolean} true when the prefix is undeclared, for a template only when the prefix is free of placeholders.
-     */
-    const isUndeclared = node => node.uri === null && !(isTemplate && hasTemplatePlaceholder(node.prefix));
-    for (const element of model.els) {
-        if (isUndeclared(element)) problems.push({ pos: element.nameStart, kind: 'error', msg: `The namespace prefix "${element.prefix}" is not declared - add xmlns:${element.prefix}="…"` });
-        for (const attribute of element.attrs) {
-            if (isUndeclared(attribute)) problems.push({ pos: attribute.nameStart, kind: 'error', msg: `The namespace prefix "${attribute.prefix}" is not declared - add xmlns:${attribute.prefix}="…"` });
-        }
-    }
-    return problems;
-}
-
-/**
  * Returns a warning for every id (id, xml:id) that is used a second time.
  * @param {XmlModel} model - the nodes of the code.
  * @param {boolean} isTemplate - true for a template: an id that holds a placeholder stands for ids filled in later.
@@ -237,7 +211,7 @@ function getDuplicateIdProblems(model, isTemplate) {
         for (const attribute of element.attrs) {
             if (attribute.name !== 'id' && attribute.name !== 'xml:id') continue;
             if (isTemplate && hasTemplatePlaceholder(attribute.value)) continue;
-            if (ids.has(attribute.value)) problems.push({ pos: attribute.valStart, kind: 'warn', msg: `The id "${attribute.value}" is used twice` });
+            if (ids.has(attribute.value)) problems.push({ pos: attribute.valStart, end: attribute.valEnd, kind: 'warn', msg: `The id "${attribute.value}" is used twice` });
             else ids.add(attribute.value);
         }
     }
@@ -251,7 +225,7 @@ function getDuplicateIdProblems(model, isTemplate) {
  */
 function getDtdNotes(copy) {
     if (!copy.dtd || !(copy.dtd.external || copy.dtd.entities.size)) return [];
-    return [{ pos: copy.dtd.start, kind: 'warn', msg: copy.dtd.external
+    return [{ pos: copy.dtd.start, end: copy.dtd.start + DOCTYPE_OPENER_LENGTH, kind: 'warn', msg: copy.dtd.external
         ? 'The DTD is not loaded: the editor never reads external DTDs or entities, entity references stay as written'
         : 'Entities of the DTD are not expanded: references to them stay as written' }];
 }

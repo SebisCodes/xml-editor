@@ -19,7 +19,7 @@
 
 import { expandTemplate, getCodeOffsetByViewOffset } from './template-expansion.js?v=2';
 import { getXmlTagPlaces, escapeXmlFill } from './template-xml.js?v=1';
-import { parseNodes, findNodeAt, escapeText, escapeAttribute } from './xml.js?v=7';
+import { parseNodes, findNodeAt, escapeText, escapeAttribute } from './xml.js?v=8';
 
 /** XML's escapes for text and attribute values. */
 const XML_ESCAPES = { text: escapeText, attribute: escapeAttribute };

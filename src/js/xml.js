@@ -16,7 +16,7 @@
  */
 
 import { setPaths } from './xml-paths.js?v=2';
-import { MAX_DEPTH, PREDEFINED_ENTITIES } from './xml-check.js?v=4';
+import { MAX_DEPTH, PREDEFINED_ENTITIES } from './xml-check.js?v=5';
 
 /**
  * A node of the code with its place.
@@ -184,7 +184,8 @@ export function findTagClose(source, start) {
 }
 
 /**
- * Returns the end of a DOCTYPE declaration including an internal subset in square brackets.
+ * Returns the end of a DOCTYPE declaration including an internal subset in square brackets;
+ * comments and processing instructions of the subset are skipped whole.
  * @param {string} source - the code.
  * @param {number} start - the offset of the "<!".
  * @returns {number} the offset of its ">", or the code's length.
@@ -193,7 +194,9 @@ export function findDoctypeClose(source, start) {
     let depth = 0;
     for (let index = start + 2; index < source.length; index++) {
         const character = source[index];
-        if (character === '"' || character === "'") {
+        const skipped = depth > 0 ? getSkippedSubsetEnd(source, index) : -1;
+        if (skipped >= 0) index = skipped - 1;
+        else if (character === '"' || character === "'") {
             const quoteEnd = source.indexOf(character, index + 1);
             if (quoteEnd < 0) return source.length;
             index = quoteEnd;
@@ -202,6 +205,20 @@ export function findDoctypeClose(source, start) {
         else if (character === '>' && depth <= 0) return index;
     }
     return source.length;
+}
+
+/**
+ * Returns the end of a comment or processing instruction that starts at a place of a DTD's
+ * internal subset.
+ * @param {string} source - the code.
+ * @param {number} index - the place.
+ * @returns {number} the offset after it (the code's length when it is never closed), -1 when none starts there.
+ */
+function getSkippedSubsetEnd(source, index) {
+    const closer = source.startsWith(COMMENT_OPENER, index) ? '-->' : source.startsWith('<?', index) ? '?>' : '';
+    if (!closer) return -1;
+    const close = source.indexOf(closer, index + TWO_CHARACTER_OPENER);
+    return close < 0 ? source.length : close + closer.length;
 }
 
 /**

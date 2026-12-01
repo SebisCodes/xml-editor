@@ -6,7 +6,7 @@
  * next to elements as "#text", repeated elements as lists).
  */
 
-import { expandEntities } from './xml.js?v=7';
+import { expandEntities } from './xml.js?v=8';
 import { getTemplateTags } from './template-tags.js?v=2';
 
 const DEFAULT_UNIT = '  ';

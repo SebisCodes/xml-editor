@@ -1,14 +1,15 @@
 /**
  * The problems above the code: the number of errors and notes, a list that can be hidden,
- * and each problem with its line and column; a click (or Enter) on one goes to its place
- * in the code and selects its node.
+ * and each problem with its line and column; a click (or Enter) on one selects its range
+ * in the code and its node.
  */
 
 import { state, elements, isNarrow } from './state.js?v=2';
-import { escapeHtml } from './xml.js?v=7';
-import { getLineIndex, getColumnIndex, showInCode } from './code-view.js?v=5';
-import { selectFromCursor } from './tree.js?v=5';
-import { showPane } from './layout.js?v=5';
+import { escapeHtml } from './xml.js?v=8';
+import { showInCode } from './code-view.js?v=6';
+import { formatProblemPlace, getProblemRange } from './problem-marks.js?v=1';
+import { selectFromCursor } from './tree.js?v=6';
+import { showPane } from './layout.js?v=6';
 
 const PROBLEMS_SHOWN = 60;
 
@@ -47,7 +48,7 @@ export function renderProblems() {
  */
 function renderProblem(problem, index) {
     const isError = problem.kind === 'error';
-    return `<li class="${isError ? 'err' : 'warn'}"><div class="pr-row" role="button" tabindex="0" data-prob="${index}"><span class="kind">${isError ? '✕' : '!'}</span><span class="line-number">Line ${getLineIndex(problem.pos) + 1}:${getColumnIndex(problem.pos) + 1}</span><span>${escapeHtml(problem.msg)}</span></div></li>`;
+    return `<li class="${isError ? 'err' : 'warn'}"><div class="pr-row" role="button" tabindex="0" data-prob="${index}"><span class="kind">${isError ? '✕' : '!'}</span><span class="line-number">${formatProblemPlace(state.code, problem.pos)}</span><span>${escapeHtml(problem.msg)}</span></div></li>`;
 }
 
 /**
@@ -63,8 +64,8 @@ function runProblemOnKey(event) {
 }
 
 /**
- * Handles a click on the problems: the button hides or shows the list, a problem goes to
- * its place in the code (unless the user selects its text to copy it).
+ * Handles a click on the problems: the button hides or shows the list, a problem selects
+ * its range in the code (unless the user selects its text to copy it).
  * @param {MouseEvent} event - the click.
  * @returns {void}
  */
@@ -79,6 +80,7 @@ function handleProblemClick(event) {
     if (!row) return;
     const problem = state.result.problems[+row.dataset.prob];
     if (isNarrow()) showPane('code');
-    showInCode(problem.pos);
+    const range = getProblemRange(state.code, problem.pos, problem.end);
+    showInCode(range.start, true, range.end);
     selectFromCursor(true);
 }

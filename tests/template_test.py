@@ -262,7 +262,7 @@ def run_browser_part():
         page.goto(URL + '?lang=en&template=mustache', wait_until='networkidle')
         check_that(read_problems(page, ORDER) == [], 'browser, mustache: 0 problems')
         comment = [problem['msg'] for problem in read_problems(page, COMMENT)]
-        check_that(any('Not well-formed' in message for message in comment), f'browser: a name with "--" in a comment is reported ({comment})')
+        check_that(any('-- is not allowed inside a comment' in message for message in comment), f'browser: a name with "--" in a comment is reported ({comment})')
         page.evaluate('c => xmlEditor.setCode(c)', ORDER)
         page.wait_for_timeout(300)
         page.click('#btn-format')

@@ -6,7 +6,7 @@
  */
 
 import { state } from './state.js?v=2';
-import { expandEntities } from './xml.js?v=7';
+import { expandEntities } from './xml.js?v=8';
 
 const DEFAULT_UNIT = '  ';
 const TAB_UNIT = '\t';

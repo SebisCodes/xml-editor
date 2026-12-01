@@ -149,9 +149,9 @@ with sync_playwright() as pw:
     # --- Problems ---
     set_code(page, '<?xml version="1.0"?>\n<a>\n  <b>text</c>\n</a>\n')
     probs = get_state(page, 'S.result.problems.map(p => p.kind + ":" + p.msg)')
-    check_that(probs and probs[0].startswith('error:Not well-formed:'), 'a tag mismatch is reported: ' + str(probs[:1]))
+    check_that(probs and probs[0] == 'error:</c> does not match <b> - write </b>', 'a tag mismatch is reported at the end tag: ' + str(probs[:1]))
     first = page.inner_text('#code-error li >> nth=0')
-    check_that('Line 3:' in first, 'with its line and column: ' + first.replace('\n', ' '))
+    check_that('Line 3' in first and '10' in first, 'with its line and column: ' + first.replace('\n', ' '))
     page.locator('#code-error [data-prob]').first.click()
     check_that(page.evaluate('document.activeElement.id') == 'code' and get_state(page, 'S.code.split("\\n").length') == 5, 'clicking a problem goes to the code')
     set_code(page, '<a xmlns:x="urn:x"><y:b/><c id="k"/><d id="k" z:q="1"/></a>')

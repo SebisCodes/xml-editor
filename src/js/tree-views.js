@@ -14,9 +14,9 @@
 
 import { state, services } from './state.js?v=2';
 import { getTemplateTags, checkTemplateSections } from './template-tags.js?v=2';
-import { TEMPLATE_SYNTAX } from './xml-template.js?v=1';
-import { buildExampleTree } from './xml-examples.js?v=1';
-import { getNodeText, getShownChildren } from './nodes.js?v=4';
+import { TEMPLATE_SYNTAX } from './xml-template.js?v=2';
+import { buildExampleTree } from './xml-examples.js?v=2';
+import { getNodeText, getShownChildren } from './nodes.js?v=5';
 
 /** The view that shows the tree of the filled document. */
 export const EXAMPLE_VIEW = 'example';

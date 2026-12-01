@@ -6,18 +6,18 @@
  */
 
 import { state, elements, findElements, isNarrow, translate } from './state.js?v=2';
-import { escapeHtml, findNodeAt } from './xml.js?v=7';
+import { escapeHtml, findNodeAt } from './xml.js?v=8';
 import { getPath } from './xml-paths.js?v=2';
-import { renderRow } from './tree-rows.js?v=4';
-import { getNodeText, isLeaf, isOpen, getRowNode } from './nodes.js?v=4';
-import { renderMarks, showInCode, getSelectedRange } from './code-view.js?v=5';
-import { renderNodePanel } from './node-panel.js?v=5';
-import { isEditing, startTreeEdit } from './tree-edit.js?v=5';
-import { runTreeAction } from './tree-actions.js?v=5';
-import { findByXpath } from './search.js?v=5';
-import { showPane } from './layout.js?v=5';
+import { renderRow } from './tree-rows.js?v=5';
+import { getNodeText, isLeaf, isOpen, getRowNode } from './nodes.js?v=5';
+import { renderMarks, showInCode, getSelectedRange } from './code-view.js?v=6';
+import { renderNodePanel } from './node-panel.js?v=6';
+import { isEditing, startTreeEdit } from './tree-edit.js?v=6';
+import { runTreeAction } from './tree-actions.js?v=6';
+import { findByXpath } from './search.js?v=6';
+import { showPane } from './layout.js?v=6';
 import { showToast } from './toast.js?v=2';
-import { getTreeModel } from './tree-views.js?v=1';
+import { getTreeModel } from './tree-views.js?v=2';
 
 const SCROLL_MARGIN = 4;                // pixels a selected row keeps from the edges of the tree
 const SCROLL_TARGET_SHARE = 1 / 3;      // share of the tree's height above a row scrolled to

@@ -12,7 +12,7 @@
 - Code and element tree side by side; click a node in the tree to jump to its place in the code, the cursor in the code selects its node in the tree; fold and unfold elements; the XPath of the selected node above the tree.
 - Editing in the tree: element text, attribute values, comments and CDATA, renaming elements (start and end tag) and attributes, adding child elements and attributes, moving elements up and down, removing nodes. Each change is a small edit of the code that keeps the rest of its formatting, with special characters escaped, and one undo step.
 - Search (names, attribute names and values, text) and an XPath 1.0 field that marks the matching nodes; prefixes declared in the document work, `_:` is the default namespace of the root element.
-- Problems: the first well-formedness error with line and column, undeclared namespace prefixes, ids (id, xml:id) used twice, a note when a DTD is present.
+- Problems: every well-formedness error with line and column and a plain message (an element never closed at its start tag, a misspelled end tag, an attribute given twice, a value without quotes, a quote never closed, a lone &, an unknown entity, text after the root element, a second root element and more), marked with a wavy line under its exact place, undeclared namespace prefixes, ids (id, xml:id) used twice, a note when a DTD is present.
 - Format (indent with 2 or 4 spaces or tabs; mixed content and xml:space="preserve" stay as they are), minify (comments and white space between elements removed).
 - Convert to JSON and YAML: attributes as "@name", text next to elements as "#text", an element with only text as its value, repeated elements as lists.
 - Export: .xml, minified .xml, .json, .yaml, plain text, or all of them as one ZIP.

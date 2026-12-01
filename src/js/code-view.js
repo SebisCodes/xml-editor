@@ -5,12 +5,13 @@
  */
 
 import { state, elements, services, isNarrow } from './state.js?v=2';
-import { escapeHtml } from './xml.js?v=7';
-import { highlight } from './xml-highlight.js?v=4';
+import { escapeHtml } from './xml.js?v=8';
+import { highlight } from './xml-highlight.js?v=5';
 import { buildHighlightWithTemplateTags, convertTemplateTagsToBraces } from './template-tags.js?v=2';
-import { TEMPLATE_SYNTAX } from './xml-template.js?v=1';
-import { updateHistoryButtons } from './history.js?v=5';
-import { selectFromCursor } from './tree.js?v=5';
+import { TEMPLATE_SYNTAX } from './xml-template.js?v=2';
+import { updateHistoryButtons } from './history.js?v=6';
+import { selectFromCursor } from './tree.js?v=6';
+import { buildMarksHtml } from './problem-marks.js?v=1';
 
 const LINE_HEIGHT = 20;                 // pixels per row of the code
 const HIGHLIGHT_LIMIT = 600000;         // longer code is shown without colors
@@ -76,41 +77,16 @@ function getStatusText(code) {
 }
 
 /**
- * Draws the marks: lines with problems get a colored background, the selected node a frame.
+ * Draws the marks: lines with problems get a colored background and a wavy line under each
+ * problem's exact range, the selected node a frame.
  * @returns {void}
  */
 export function renderMarks() {
     const code = state.code;
-    const ranges = getProblemLineRanges(code);
     const selectedRange = getSelectedRange();
-    if (selectedRange && state.model && state.model.src === code) ranges.push([selectedRange[0], selectedRange[1], 'sel']);
-    ranges.sort((first, second) => first[0] - second[0]);
-    let html = '', last = 0;
-    for (const [from, to, className] of ranges) {
-        if (from < last) continue;
-        html += escapeHtml(code.slice(last, from)) + `<mark class="${className}">` + escapeHtml(code.slice(from, to) || ' ') + '</mark>';
-        last = to;
-    }
-    elements.marks.innerHTML = html + escapeHtml(code.slice(last)) + '\n';
-}
-
-/**
- * Returns the lines that have a problem, each once.
- * @param {string} code - the code.
- * @returns {Array<[number, number, string]>} [from, to, class] of each line: "err" or "warn".
- */
-function getProblemLineRanges(code) {
-    const ranges = [];
-    const seen = new Set();
-    for (const problem of state.result.problems) {
-        const lineStart = code.lastIndexOf('\n', problem.pos - 1) + 1;
-        if (seen.has(lineStart)) continue;
-        seen.add(lineStart);
-        let lineEnd = code.indexOf('\n', lineStart);
-        if (lineEnd < 0) lineEnd = code.length;
-        ranges.push([lineStart, Math.max(lineEnd, lineStart + 1), problem.kind === 'error' ? 'err' : 'warn']);
-    }
-    return ranges;
+    const areas = selectedRange && state.model && state.model.src === code ? [[selectedRange[0], selectedRange[1], 'sel']] : [];
+    const problems = state.result.problems.map(problem => ({ start: problem.pos, end: problem.end, kind: problem.kind }));
+    elements.marks.innerHTML = buildMarksHtml(code, problems, { areas });
 }
 
 /**

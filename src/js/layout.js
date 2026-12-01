@@ -6,10 +6,10 @@
  */
 
 import { state, elements, findElement, findElements } from './state.js?v=2';
-import { syncLayerScroll } from './code-view.js?v=5';
-import { saveDocument } from './autosave.js?v=5';
-import { renderNodePanel } from './node-panel.js?v=5';
-import { renderConvertPanel } from './conversion-panel.js?v=5';
+import { syncLayerScroll } from './code-view.js?v=6';
+import { saveDocument } from './autosave.js?v=6';
+import { renderNodePanel } from './node-panel.js?v=6';
+import { renderConvertPanel } from './conversion-panel.js?v=6';
 
 const SPLIT_MIN = 0.15;
 const SPLIT_MAX = 0.85;

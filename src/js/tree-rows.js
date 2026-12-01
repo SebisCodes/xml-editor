@@ -7,8 +7,8 @@
  */
 
 import { state, translate } from './state.js?v=2';
-import { escapeHtml } from './xml.js?v=7';
-import { getNodeText, getShownChildren, isLeaf, isOpen, getNodeSource, getCodeNode } from './nodes.js?v=4';
+import { escapeHtml } from './xml.js?v=8';
+import { getNodeText, getShownChildren, isLeaf, isOpen, getNodeSource, getCodeNode } from './nodes.js?v=5';
 
 const SHOW_MAX = 4000;                  // longer texts are shown shortened and edited in the code
 const DECLARATION_SHOW_MAX = 300;       // characters shown of a processing instruction or DOCTYPE

@@ -16,7 +16,8 @@ your documents stay there unless you send them somewhere yourself.
   up and down, removing nodes; special characters are escaped.
 - Search in names, attributes and text, and an XPath 1.0 field that marks the matching nodes
   (`_:` is the default namespace of the root element).
-- Problems: the first well-formedness error with line and column, undeclared namespace
+- Problems: every well-formedness error with line and column, several in one run, each marked
+  with a wavy line under its exact place (a click selects it), undeclared namespace
   prefixes, ids used twice, a note when a DTD is present.
 - **Format** (indent with 2 or 4 spaces or tabs; mixed content and `xml:space="preserve"`
   stay as they are) and **minify**.

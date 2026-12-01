@@ -6,7 +6,8 @@ one of the giit editors (https://editors.giit.ch/) and lives at https://xml.giit
 
 - Edit names, attribute values and text in the tree
 - Search and XPath 1.0 queries
-- Well-formedness errors with line and column; no DTD or external entity is ever loaded
+- Well-formedness errors with line and column, several in one run, each underlined at its exact
+  place; no DTD or external entity is ever loaded
 - Format, minify, convert to JSON or YAML
 - "My documents" kept in the browser; nothing is uploaded unless you set up a webhook
 - AI Assistant: any AI can deliver its result as a link; WebMCP tools for browser agents

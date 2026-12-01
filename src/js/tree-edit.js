@@ -14,11 +14,11 @@
  */
 
 import { state, elements, isTreeCurrent } from './state.js?v=2';
-import { getTreeEdit, getTreeEditRefusal } from './tree-edit-changes.js?v=4';
-import { applyEdits } from './history.js?v=5';
-import { selectNode } from './tree.js?v=5';
+import { getTreeEdit, getTreeEditRefusal } from './tree-edit-changes.js?v=5';
+import { applyEdits } from './history.js?v=6';
+import { selectNode } from './tree.js?v=6';
 import { showToast } from './toast.js?v=2';
-import { isCopiedTreePart, EXAMPLE_PART_NOTE } from './tree-views.js?v=1';
+import { isCopiedTreePart, EXAMPLE_PART_NOTE } from './tree-views.js?v=2';
 
 const MULTILINE_KINDS = ['text', 'comment', 'cdata'];
 const SPELLCHECKED_KINDS = ['text', 'comment'];

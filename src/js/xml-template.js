@@ -19,8 +19,8 @@
  */
 
 import { getTemplateSyntax, getTemplateNameByAddress, getTemplateTags, checkTemplateSections, convertTemplateTagsToBraces } from './template-tags.js?v=2';
-import { parseNodes, expandEntities } from './xml.js?v=7';
-import { checkDocument } from './xml-check.js?v=4';
+import { parseNodes, expandEntities } from './xml.js?v=8';
+import { checkDocument } from './xml-check.js?v=5';
 import { createTemplateMarking, buildTemplateMarker, setMarkedTags } from './template-markers.js?v=1';
 
 /** The template syntax of the placeholders the address asks for with ?template=, or null. */
