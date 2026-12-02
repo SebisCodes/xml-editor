@@ -17,7 +17,7 @@
  *   5. the hook window.xmlEditor for the automated tests.
  */
 
-import { createI18n } from './i18n.js?v=27';
+import { createI18n } from './i18n.js?v=28';
 import { createWrap } from './wrap.js?v=5';
 import './export-menu.js?v=6';
 import { state, elements, services } from './state.js?v=2';
