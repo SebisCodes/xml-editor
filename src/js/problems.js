@@ -6,10 +6,10 @@
 
 import { state, elements, isNarrow } from './state.js?v=2';
 import { escapeHtml } from './xml.js?v=8';
-import { showInCode } from './code-view.js?v=6';
+import { showInCode } from './code-view.js?v=7';
 import { formatProblemPlace, getProblemRange } from './problem-marks.js?v=1';
-import { selectFromCursor } from './tree.js?v=6';
-import { showPane } from './layout.js?v=6';
+import { selectFromCursor } from './tree.js?v=7';
+import { showPane } from './layout.js?v=7';
 
 const PROBLEMS_SHOWN = 60;
 

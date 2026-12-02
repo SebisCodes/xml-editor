@@ -5,11 +5,11 @@
  */
 
 import { elements, services, findElement, isNarrow } from './state.js?v=2';
-import { undo, redo } from './history.js?v=6';
-import { openExport, saveQuickly } from './export-dialog.js?v=6';
-import { showPane } from './layout.js?v=6';
-import { isNewMenuOpen, applyNewMenuSwitch } from './toolbar.js?v=6';
-import { TYPING_FIELDS } from './file-input.js?v=6';
+import { undo, redo } from './history.js?v=7';
+import { openExport, saveQuickly } from './export-dialog.js?v=7';
+import { showPane } from './layout.js?v=7';
+import { isNewMenuOpen, applyNewMenuSwitch } from './toolbar.js?v=7';
+import { TYPING_FIELDS } from './file-input.js?v=7';
 import { openDialog } from './dialogs.js?v=5';
 
 /** The keys of the shortcuts with Ctrl or Cmd, as KeyboardEvent.key gives them. */

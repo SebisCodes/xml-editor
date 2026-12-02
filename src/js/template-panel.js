@@ -7,9 +7,9 @@
 
 import { state, elements, findElement } from './state.js?v=2';
 import { TEMPLATE_SYNTAX } from './xml-template.js?v=2';
-import { editRange } from './typing.js?v=6';
-import { addHistoryStep } from './history.js?v=6';
-import { renderPreview } from './preview.js?v=6';
+import { editRange } from './typing.js?v=7';
+import { addHistoryStep } from './history.js?v=7';
+import { renderPreview } from './preview.js?v=7';
 import { startViewSwitch, showViewSwitch, showViewNote, createPlaceholderBox, getListedPlaceholders } from './template-controls.js?v=2';
 import { getViewMode, setViewMode, isExampleViewFailed, getTemplateExamples } from './tree-views.js?v=2';
 

@@ -15,8 +15,8 @@
 
 import { state, elements, isTreeCurrent } from './state.js?v=2';
 import { getTreeEdit, getTreeEditRefusal } from './tree-edit-changes.js?v=5';
-import { applyEdits } from './history.js?v=6';
-import { selectNode } from './tree.js?v=6';
+import { applyEdits } from './history.js?v=7';
+import { selectNode } from './tree.js?v=7';
 import { showToast } from './toast.js?v=2';
 import { isCopiedTreePart, EXAMPLE_PART_NOTE } from './tree-views.js?v=2';
 

@@ -9,11 +9,11 @@
 import { state, elements, services } from './state.js?v=2';
 import { parseCodeNodes, TEMPLATE_SYNTAX } from './xml-template.js?v=2';
 import { getIndentUnit, getIndentAt } from './nodes.js?v=5';
-import { renderCode } from './code-view.js?v=6';
-import { startRenderSoon } from './preview.js?v=6';
-import { addHistoryStep, startHistoryStep, undo, redo } from './history.js?v=6';
-import { startSaveSoon } from './autosave.js?v=6';
-import { selectFromCursor } from './tree.js?v=6';
+import { renderCode } from './code-view.js?v=7';
+import { startRenderSoon } from './preview.js?v=7';
+import { addHistoryStep, startHistoryStep, undo, redo } from './history.js?v=7';
+import { startSaveSoon } from './autosave.js?v=7';
+import { selectFromCursor } from './tree.js?v=7';
 
 const RENDER_DELAY = 280;               // milliseconds after the last key stroke before the tree is read
 const LARGE_CODE_RENDER_DELAY = 600;

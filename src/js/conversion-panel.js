@@ -9,9 +9,9 @@ import { state, elements, findElement } from './state.js?v=2';
 import { escapeHtml } from './xml.js?v=8';
 import { formatXml, getMinifiedXml, convertToJson, convertToYaml } from './xml-format.js?v=5';
 import { getIndentUnit } from './nodes.js?v=5';
-import { readTreeNow } from './preview.js?v=6';
+import { readTreeNow } from './preview.js?v=7';
 import { TEMPLATE_SYNTAX } from './xml-template.js?v=2';
-import { applyEdits } from './history.js?v=6';
+import { applyEdits } from './history.js?v=7';
 import { showToast } from './toast.js?v=2';
 import { saveDownload, getSafeName, copyToClipboard } from './util.js?v=3';
 

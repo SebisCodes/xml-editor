@@ -8,9 +8,9 @@
 import { state, isTreeCurrent } from './state.js?v=2';
 import { getPath } from './xml-paths.js?v=2';
 import { getShownChildren, getAttributesEnd, getIndentUnit, getIndentAt, getElementCountBefore, getLineRange } from './nodes.js?v=5';
-import { applyEdits } from './history.js?v=6';
-import { selectNode } from './tree.js?v=6';
-import { startEditAfterRender } from './tree-edit.js?v=6';
+import { applyEdits } from './history.js?v=7';
+import { selectNode } from './tree.js?v=7';
+import { startEditAfterRender } from './tree-edit.js?v=7';
 import { showToast } from './toast.js?v=2';
 import { isWholeTreeNode, EXAMPLE_PART_NOTE } from './tree-views.js?v=2';
 

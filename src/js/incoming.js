@@ -7,11 +7,11 @@
  */
 
 import { state, elements } from './state.js?v=2';
-import { VIEWER } from './sync.js?v=25';
+import { VIEWER } from './sync.js?v=26';
 import { parseCodeNodes, TEMPLATE_SYNTAX } from './xml-template.js?v=2';
 import { store } from './files.js?v=8';
-import { applyEdits } from './history.js?v=6';
-import { openDocument, createDocument, getBlankDocument } from './documents.js?v=6';
+import { applyEdits } from './history.js?v=7';
+import { openDocument, createDocument, getBlankDocument } from './documents.js?v=7';
 import { showToast } from './toast.js?v=2';
 
 const AI_DOCUMENT_NAME = 'AI document';

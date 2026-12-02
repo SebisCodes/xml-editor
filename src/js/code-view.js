@@ -9,8 +9,8 @@ import { escapeHtml } from './xml.js?v=8';
 import { highlight } from './xml-highlight.js?v=5';
 import { buildHighlightWithTemplateTags, convertTemplateTagsToBraces } from './template-tags.js?v=2';
 import { TEMPLATE_SYNTAX } from './xml-template.js?v=2';
-import { updateHistoryButtons } from './history.js?v=6';
-import { selectFromCursor } from './tree.js?v=6';
+import { updateHistoryButtons } from './history.js?v=7';
+import { selectFromCursor } from './tree.js?v=7';
 import { buildMarksHtml } from './problem-marks.js?v=1';
 
 const LINE_HEIGHT = 20;                 // pixels per row of the code

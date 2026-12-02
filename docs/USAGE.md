@@ -41,8 +41,8 @@ attribute, move the element up or down, or remove it.
 
 The side panel has **Node** (the selected node), **Insert** (ready-made pieces) and
 **Convert** (format, minify, JSON, YAML). The button at the top right of the work area opens it
-as a column right of the tree, which gets narrower, and closes it again; it is closed when the
-editor opens. On a phone it
+as a column right of the tree, which gets narrower, and closes it again; the editor remembers whether it
+is open and shows it closed on the first visit. On a phone it
 is the view **Edit**.
 
 ## Templates with placeholders

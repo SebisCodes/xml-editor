@@ -17,34 +17,35 @@
  *   5. the hook window.xmlEditor for the automated tests.
  */
 
-import { createI18n } from './i18n.js?v=26';
+import { createI18n } from './i18n.js?v=27';
 import { createWrap } from './wrap.js?v=5';
 import './export-menu.js?v=6';
 import { state, elements, services } from './state.js?v=2';
 import { store, createFiles } from './files.js?v=8';
 import { START } from './samples.js?v=3';
-import { startAutosave, getStoredSettings, setSavedCode } from './autosave.js?v=6';
-import { startCodeView, renderCode, syncLayerScroll, showInCode } from './code-view.js?v=6';
-import { setCode, addHistoryStep, undo, redo } from './history.js?v=6';
-import { renderPreview, findNodeByPath } from './preview.js?v=6';
-import { createTreeArea, renderTree, selectNode } from './tree.js?v=6';
-import { startTreeEditing } from './tree-edit.js?v=6';
-import { startSearch, findByXpath } from './search.js?v=6';
-import { startProblems } from './problems.js?v=6';
-import { startTyping } from './typing.js?v=6';
-import { startNodePanel } from './node-panel.js?v=6';
-import { startInsertPanel } from './insert-panel.js?v=6';
-import { startConvertPanel } from './conversion-panel.js?v=6';
-import { startToolbar } from './toolbar.js?v=6';
-import { startFileInput, openFileDialog } from './file-input.js?v=6';
-import { startKeyboard } from './keyboard.js?v=6';
-import { startLayout, showSplit } from './layout.js?v=6';
-import { startExport } from './export-dialog.js?v=6';
-import { showFileName, openChosenDocument, createFromMenu, renameDocument, closeDeletedDocument } from './documents.js?v=6';
-import { receiveDocument } from './incoming.js?v=7';
-import { startAssistants } from './assistants.js?v=7';
+import { startAutosave, getStoredSettings, setSavedCode } from './autosave.js?v=7';
+import { startCodeView, renderCode, syncLayerScroll, showInCode } from './code-view.js?v=7';
+import { setCode, addHistoryStep, undo, redo } from './history.js?v=7';
+import { renderPreview, findNodeByPath } from './preview.js?v=7';
+import { createTreeArea, renderTree, selectNode } from './tree.js?v=7';
+import { startTreeEditing } from './tree-edit.js?v=7';
+import { startSearch, findByXpath } from './search.js?v=7';
+import { startProblems } from './problems.js?v=7';
+import { startTyping } from './typing.js?v=7';
+import { startNodePanel } from './node-panel.js?v=7';
+import { startInsertPanel } from './insert-panel.js?v=7';
+import { startConvertPanel } from './conversion-panel.js?v=7';
+import { startToolbar } from './toolbar.js?v=7';
+import { startFileInput, openFileDialog } from './file-input.js?v=7';
+import { startKeyboard } from './keyboard.js?v=7';
+import { startLayout, showSplit } from './layout.js?v=7';
+import { startSidePanel } from './side-panel.js?v=1';
+import { startExport } from './export-dialog.js?v=7';
+import { showFileName, openChosenDocument, createFromMenu, renameDocument, closeDeletedDocument } from './documents.js?v=7';
+import { receiveDocument } from './incoming.js?v=8';
+import { startAssistants } from './assistants.js?v=8';
 import { showToast } from './toast.js?v=2';
-import { startTemplateControls } from './template-panel.js?v=3';
+import { startTemplateControls } from './template-panel.js?v=4';
 
 const PREFIX = 'xmleditor';
 const GERMAN = 'de';
@@ -96,6 +97,7 @@ function startAreas() {
     startFileInput();
     startKeyboard();
     startLayout();
+    startSidePanel({ prefix: PREFIX });
     startExport();
     startTemplateControls();
 }

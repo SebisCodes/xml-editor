@@ -1,22 +1,21 @@
 /**
  * The layout of the work area: the splitter between code and tree (dragged or moved with
  * the arrow keys, remembered), the views of a narrow screen (code, tree or panel, one at a
- * time), the side panel (a column on the desktop, closed at the start) and its tabs (Node,
- * Insert, Convert).
+ * time) and the tabs of the side panel (Node, Insert, Convert; its column is side-panel.js).
  */
 
 import { state, elements, findElement, findElements } from './state.js?v=2';
-import { syncLayerScroll } from './code-view.js?v=6';
-import { saveDocument } from './autosave.js?v=6';
-import { renderNodePanel } from './node-panel.js?v=6';
-import { renderConvertPanel } from './conversion-panel.js?v=6';
+import { syncLayerScroll } from './code-view.js?v=7';
+import { saveDocument } from './autosave.js?v=7';
+import { renderNodePanel } from './node-panel.js?v=7';
+import { renderConvertPanel } from './conversion-panel.js?v=7';
 
 const SPLIT_MIN = 0.15;
 const SPLIT_MAX = 0.85;
 const SPLIT_STEP = 0.03;                // share of the width one arrow key moves the splitter
 
 /**
- * Listens for the splitter, the view buttons of a narrow screen, the side panel's button and the panel tabs.
+ * Listens for the splitter, the view buttons of a narrow screen and the panel tabs.
  * @returns {void}
  */
 export function startLayout() {
@@ -25,18 +24,6 @@ export function startLayout() {
     splitter.addEventListener('keydown', moveSplitterOnKey);
     findElements('[data-pane]').forEach(button => button.addEventListener('click', () => showPane(button.dataset.pane)));
     findElements('[data-itab]').forEach(button => button.addEventListener('click', () => showPanelTab(button)));
-    showSidePanel(false);
-    findElement('#btn-panel').addEventListener('click', () => showSidePanel(elements.work.dataset.panel !== 'open'));
-}
-
-/**
- * Opens or closes the side panel's column.
- * @param {boolean} isOpen - true to open it.
- * @returns {void}
- */
-export function showSidePanel(isOpen) {
-    elements.work.dataset.panel = isOpen ? 'open' : 'closed';
-    findElement('#btn-panel').setAttribute('aria-expanded', String(isOpen));
 }
 
 /**
